@@ -1,0 +1,116 @@
+name: ppdb_smk
+description: Aplikasi Penerimaan Peserta Didik Baru (PPDB) SMK - Flutter + Supabase
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI
+  cupertino_icons: ^1.0.8
+  google_fonts: ^6.2.1
+  flutter_svg: ^2.0.10+1
+  cached_network_image: ^3.3.1
+  shimmer: ^3.0.0
+  fl_chart: ^0.69.0
+  lottie: ^3.1.2
+
+  # State Management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Navigation
+  go_router: ^14.2.7
+
+  # Supabase
+  supabase_flutter: ^2.7.0
+
+  # Forms & Validation
+  reactive_forms: ^17.0.1
+
+  # File & Image
+  image_picker: ^1.1.2
+  file_picker: ^8.1.2
+  path_provider: ^2.1.4
+
+  # PDF
+  pdf: ^3.11.1
+  printing: ^5.13.3
+
+  # Utils
+  intl: ^0.20.2
+  crypto: ^3.0.3
+  uuid: ^4.5.1
+  url_launcher: ^6.3.0
+  share_plus: ^10.0.3
+  cross_file: ^0.3.4+2
+  package_info_plus: ^8.0.3
+  connectivity_plus: ^6.0.5
+
+  # Local Storage
+  shared_preferences: ^2.3.2
+
+  # Notifications
+  flutter_local_notifications: ^18.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.13.1
+  riverpod_generator: ^2.4.3
+  build_runner: ^2.4.13
+  json_serializable: ^6.8.0
+
+dependency_overrides:
+  # pdf limits archive to <4.1.0; newer image releases require newer APIs.
+  image: 4.5.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/fonts/
+
+  # fonts:
+  #   - family: Poppins
+  #     fonts:
+  #       - asset: assets/fonts/Poppins-Regular.ttf
+  #       - asset: assets/fonts/Poppins-Medium.ttf
+  #         weight: 500
+  #       - asset: assets/fonts/Poppins-SemiBold.ttf
+  #         weight: 600
+  #       - asset: assets/fonts/Poppins-Bold.ttf
+  #         weight: 700
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+        - asset: assets/fonts/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
+    - family: Lora
+      fonts:
+        - asset: assets/fonts/Lora-Variable.ttf
+    # Roboto dibundel agar CanvasKit tidak mengunduh font fallback dari
+    # fonts.gstatic.com saat aplikasi dipakai tanpa internet.
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/images/SMKNUSANTARA1C-removebg-preview.png"
+  adaptive_icon_background: "#1E4630"
+  adaptive_icon_foreground: "assets/images/SMKNUSANTARA1C-removebg-preview.png"
+  min_sdk_android: 21

@@ -1,0 +1,31 @@
+const { chromium } = require('C:/Users/MyBook Hype AMD/AppData/Roaming/npm/node_modules/openclaw/node_modules/playwright-core');
+const fs = require('fs');
+
+(async () => {
+  const browser = await chromium.launch({headless: true, executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: ['--no-sandbox']});
+  const page = await browser.newPage({viewport: {width: 390, height: 844}, deviceScaleFactor: 1});
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
+  fs.mkdirSync('.dsh-recovery/screenshots', {recursive: true});
+  await page.goto('http://127.0.0.1:8765/#/login', {waitUntil: 'networkidle'});
+  await page.waitForTimeout(12000);
+  await page.screenshot({path: '.dsh-recovery/screenshots/login.png', fullPage: true});
+  await page.mouse.click(195, 749);
+  await page.waitForTimeout(4000);
+  await page.screenshot({path: '.dsh-recovery/screenshots/beranda.png', fullPage: true});
+  console.log(JSON.stringify({stage: 'home', url: page.url(), errors}));
+  await page.mouse.click(195, 820);
+  await page.waitForTimeout(2500);
+  await page.screenshot({path: '.dsh-recovery/screenshots/status.png', fullPage: true});
+  console.log(JSON.stringify({stage: 'status', url: page.url(), errors}));
+  await page.mouse.click(273, 820);
+  await page.waitForTimeout(2500);
+  await page.screenshot({path: '.dsh-recovery/screenshots/hasil.png', fullPage: true});
+  console.log(JSON.stringify({stage: 'result', url: page.url(), errors}));
+  await page.mouse.click(117, 820);
+  await page.waitForTimeout(2500);
+  await page.screenshot({path: '.dsh-recovery/screenshots/formulir.png', fullPage: true});
+  console.log(JSON.stringify({stage: 'form', url: page.url(), errors}));
+  await browser.close();
+})();
